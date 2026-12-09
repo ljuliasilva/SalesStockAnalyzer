@@ -8,10 +8,15 @@ namespace SalesStockAnalyzer.Controller
     public class ReportController
     {
         [Import]
+        public IQuantityOfProductsInStockService? QuantityOfProductsInStockService { get; set; }
+       
+        [Import]
         public IBestSellingProductService? BestSellingProduct { get; set; }
 
         [Import]
         public ITotalSalesValueOfProductsInStockService? TotalSalesValueOfProductsInStock { get; set; }
+
+
 
         public void ShowReport(ProductsModel products, int option)
         {
@@ -22,6 +27,8 @@ namespace SalesStockAnalyzer.Controller
                     break;
 
                 case MenuOptionsEnum.QuantityOfProductsInStock:
+                    QuantityOfProductsInStockService?.ShowQuantityOfProductsInStock(products);
+                    break;
                 case MenuOptionsEnum.TotalSalesValueOfProductsInStock:
                     TotalSalesValueOfProductsInStock?.ShowTotalSalesValueOfProductsInStock(products);
                     break;
