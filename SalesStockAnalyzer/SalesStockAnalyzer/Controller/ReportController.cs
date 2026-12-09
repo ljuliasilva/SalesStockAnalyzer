@@ -10,6 +10,9 @@ namespace SalesStockAnalyzer.Controller
         [Import]
         public IBestSellingProductService? BestSellingProduct { get; set; }
 
+        [Import]
+        public ITotalSalesValueOfProductsInStockService? TotalSalesValueOfProductsInStock { get; set; }
+
         public void ShowReport(ProductsModel products, int option)
         {
             switch ((MenuOptionsEnum)option)
@@ -20,6 +23,8 @@ namespace SalesStockAnalyzer.Controller
 
                 case MenuOptionsEnum.QuantityOfProductsInStock:
                 case MenuOptionsEnum.TotalSalesValueOfProductsInStock:
+                    TotalSalesValueOfProductsInStock?.ShowTotalSalesValueOfProductsInStock(products);
+                    break;
                 case MenuOptionsEnum.MostProfitableProduct:
                 case MenuOptionsEnum.ProductsThatHaveNotBeenSold:
                 case MenuOptionsEnum.OutOfStockProducts:
