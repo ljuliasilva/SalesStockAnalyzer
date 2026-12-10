@@ -16,7 +16,8 @@ namespace SalesStockAnalyzer.Controller
         [Import]
         public ITotalSalesValueOfProductsInStockService? TotalSalesValueOfProductsInStock { get; set; }
 
-
+        [Import]
+        public IOutOfStockProductsService? OutOfStockProductsService { get; set; }
 
         public void ShowReport(ProductsModel products, int option)
         {
@@ -29,12 +30,18 @@ namespace SalesStockAnalyzer.Controller
                 case MenuOptionsEnum.QuantityOfProductsInStock:
                     QuantityOfProductsInStockService?.ShowQuantityOfProductsInStock(products);
                     break;
+
                 case MenuOptionsEnum.TotalSalesValueOfProductsInStock:
                     TotalSalesValueOfProductsInStock?.ShowTotalSalesValueOfProductsInStock(products);
                     break;
+
                 case MenuOptionsEnum.MostProfitableProduct:
                 case MenuOptionsEnum.ProductsThatHaveNotBeenSold:
+
                 case MenuOptionsEnum.OutOfStockProducts:
+                    OutOfStockProductsService?.ShowOutOfStockProducts(products);
+                    break;
+
                 case MenuOptionsEnum.ExecuteAllOptions:
                     Console.WriteLine("This option is not implemented yet.");
                     break;
