@@ -19,6 +19,9 @@ namespace SalesStockAnalyzer.Controller
         [Import]
         public IOutOfStockProductsService? OutOfStockProductsService { get; set; }
 
+        [Import]
+        public IProductsNotSoldService? ProductsNotSoldService { get; set; }
+
         public void ShowReport(ProductsModel products, int option)
         {
             switch ((MenuOptionsEnum)option)
@@ -36,7 +39,10 @@ namespace SalesStockAnalyzer.Controller
                     break;
 
                 case MenuOptionsEnum.MostProfitableProduct:
+
                 case MenuOptionsEnum.ProductsThatHaveNotBeenSold:
+                    ProductsNotSoldService?.ShowProductsNotSold(products);
+                    break;
 
                 case MenuOptionsEnum.OutOfStockProducts:
                     OutOfStockProductsService?.ShowOutOfStockProducts(products);
